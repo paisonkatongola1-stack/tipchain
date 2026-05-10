@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import { SolanaWalletProvider } from "@/providers/WalletProvider";
 import { Toaster } from "react-hot-toast";
@@ -33,22 +32,19 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <head>
-        {/* Tailwind CSS Play CDN — full utility class support */}
-        <Script
-          src="https://cdn.tailwindcss.com"
-          strategy="beforeInteractive"
-        />
-        <Script id="tailwind-config" strategy="beforeInteractive">{`
-          tailwind.config = {
-            theme: {
-              extend: {
-                colors: {
-                  solana: { purple: '#9945FF', green: '#14F195' },
+        {/* Tailwind CSS Play CDN */}
+        <script src="https://cdn.tailwindcss.com" />
+        <script dangerouslySetInnerHTML={{ __html: `
+          if (typeof tailwind !== 'undefined') {
+            tailwind.config = {
+              theme: {
+                extend: {
+                  colors: { solana: { purple: '#9945FF', green: '#14F195' } },
                 },
               },
-            },
+            }
           }
-        `}</Script>
+        `}} />
       </head>
       <body className="min-h-full flex flex-col bg-[#050510] text-slate-100">
         <SolanaWalletProvider>
